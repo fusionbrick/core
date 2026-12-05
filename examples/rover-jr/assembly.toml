@@ -1,0 +1,49 @@
+# Rover Jr · frente em +X · passo de 8 mm
+#
+# Planta do chassi (sem escala)
+# Z −1..0   [ estreita sob o motor ][ espinha longitudinal ][ ponta ]
+# Z  0      [ TT e rodas comerciais ][ placa com ESP32 e ponte H    ]
+# Z +0.5                            [                 travessa ◯──◯]
+# Z +1.5                            [                 suporte + CAM]
+#
+# X dos centros de roda: 2.5 e 18.5 células (20 e 148 mm).
+# Rodas traseiras de referência Ø65 × 26 mm, rodas livres Ø64 × 16 mm.
+# O eixo do TT fica 0,5 mm acima do dianteiro para igualar a linha do chão.
+# Medidas do TT e rodas são envelopes nominais. Prenda componentes com cintas.
+[assembly]
+name = "rover-jr"
+intent = "Carrinho mínimo de bancada para testar frente, ré e vídeo com um TT de eixo duplo e uma ESP32-CAM"
+dowel_every = 5
+view_angle = 125
+
+parts = [
+  { id = "espinha", type = "brick", at = [0, 0, -1], size = [17, 3, 1], holes = "z", color = [0.93, 0.87, 0.74] },
+  { id = "deck", type = "plate", at = [10, -2, 0], size = [10, 7, 1], holes = "z", color = [0.15, 0.34, 0.83] },
+  { id = "travessa", type = "brick", at = [17, -2, 0.5], size = [3, 7, 1], holes = "yz", studs = "bottom", color = [0.96, 0.68, 0.10] },
+  { id = "costas_camera", type = "brick", at = [17, -1, 1.5], size = [1, 5, 1], holes = "xz", studs = "bottom", color = [0.15, 0.34, 0.83] },
+
+  { id = "dianteira_d", type = "wheel", at = [18, -3, 0.5], on = "travessa.right", diameter = 8, width = 2, tread = "street", spokes = 5, color = [0.14, 0.14, 0.17] },
+  { id = "dianteira_e", type = "wheel", at = [18, 5, 0.5], on = "travessa.left", diameter = 8, width = 2, tread = "street", spokes = 5, color = [0.14, 0.14, 0.17] },
+
+  { id = "tt", type = "component", at = [1, 0.125, 0], size_mm = [70, 22, 18], label = "Motor TT amarelo de eixo duplo", mass = 30.6, color = [0.98, 0.72, 0.06] },
+  { id = "traseira_d", type = "component", shape = "cyl", axis = "y", at = [-1.5625, -3.75, -3], size_mm = [65, 65, 26], label = "Roda TT traseira direita, nominal Ø65 × 26", mass = 25, color = [0.15, 0.15, 0.17] },
+  { id = "traseira_e", type = "component", shape = "cyl", axis = "y", at = [-1.5625, 3.5, -3], size_mm = [65, 65, 26], label = "Roda TT traseira esquerda, nominal Ø65 × 26", mass = 25, color = [0.15, 0.15, 0.17] },
+  { id = "ponta_tt_d", type = "component", shape = "cyl", axis = "y", at = [2.1875, -0.5, 0.75], size_mm = [5, 5, 5], label = "Trecho aparente do eixo direito do TT", mass = 0, color = [0.79, 0.77, 0.69] },
+  { id = "ponta_tt_e", type = "component", shape = "cyl", axis = "y", at = [2.1875, 2.875, 0.75], size_mm = [5, 5, 5], label = "Trecho aparente do eixo esquerdo do TT", mass = 0, color = [0.79, 0.77, 0.69] },
+  { id = "cinta_tt_f", type = "component", shape = "cable", at = [0, 0, 0], size_mm = [1.5, 1.5, 1.5], points = [[7.5,-0.1,-1.1],[7.5,-0.1,2.35],[7.5,3.1,2.35],[7.5,3.1,-1.1],[7.5,-0.1,-1.1]], label = "Cinta dianteira do motor", color = [0.16, 0.16, 0.18] },
+  { id = "cinta_tt_t", type = "component", shape = "cable", at = [0, 0, 0], size_mm = [1.5, 1.5, 1.5], points = [[5.5,-0.1,-1.1],[5.5,-0.1,2.35],[5.5,3.1,2.35],[5.5,3.1,-1.1],[5.5,-0.1,-1.1]], label = "Cinta traseira do motor", color = [0.16, 0.16, 0.18] },
+
+  { id = "esp32", type = "component", at = [10.5, -1.75, 0.5], size_mm = [52, 28, 13], label = "ESP32 DevKitC de 38 pinos", mass = 11, color = [0.12, 0.15, 0.20] },
+  { id = "ponte", type = "component", at = [10.5, 2, 0.5], size_mm = [29, 22, 13], label = "Ponte H L9110S", mass = 5, color = [0.14, 0.43, 0.65] },
+  { id = "esp32_cam", type = "component", at = [18, -1, 1.5], size_mm = [8, 40, 27], label = "ESP32-CAM na horizontal", mass = 9, color = [0.11, 0.15, 0.18] },
+  { id = "lente", type = "component", shape = "cyl", axis = "x", at = [19, 1, 2.75], size_mm = [8, 8, 4], label = "Lente da ESP32-CAM", mass = 1, color = [0.15, 0.17, 0.22] },
+  { id = "fio_motor", type = "component", shape = "cable", at = [0, 0, 0], size_mm = [2, 2, 2], points = [[9.75,2.2,1.3],[10,3.2,1.3],[10.25,3.2,1.5],[10.5,3.2,1.5]], label = "Par de fios do TT à ponte", color = [0.70, 0.18, 0.14] },
+  { id = "fio_sinal", type = "component", shape = "cable", at = [0, 0, 0], size_mm = [1.6, 1.6, 1.6], points = [[12.25,1.75,1.3],[12.6,1.88,1.1],[12.25,2,1.3]], label = "Sinais e GND comum ESP32–ponte", color = [0.84, 0.80, 0.68] },
+]
+
+groups = [
+  { id = "base", parts = ["espinha", "deck", "travessa", "costas_camera"], note = "Prenda o deck sobre a espinha com as cavilhas indicadas. Encaixe a travessa e o apoio da câmera por cima." },
+  { id = "rolagem", parts = ["dianteira_d", "dianteira_e"], note = "Monte cada roda FusionBrick no seu AXLE e pressione o eixo no furo lateral da travessa. Confira se as rodas giram soltas." },
+  { id = "tracao", parts = ["tt", "cinta_tt_f", "cinta_tt_t", "ponta_tt_d", "ponta_tt_e", "traseira_d", "traseira_e"], note = "Centralize o motor, prenda com as duas cintas em torno da espinha e encaixe as rodas comerciais diretamente nas duas pontas do TT." },
+  { id = "eletronica", parts = ["esp32", "ponte", "esp32_cam", "lente", "fio_motor", "fio_sinal"], note = "Prenda as placas ao deck e a ESP32-CAM ao apoio com fita de montagem removível. Mantenha a alimentação externa e os cabos longe das rodas." },
+]

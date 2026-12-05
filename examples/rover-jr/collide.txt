@@ -1,0 +1,2 @@
+16 pares de peças vizinhas
+pior interseção: 0.0000 mm³ — ZERO COLISÃO

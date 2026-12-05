@@ -1,0 +1,8 @@
+ok    rover-jr: 4 blocos · 2 rodas · 13 componentes · 26 encaixes por pino · 5 cavilhas · 2 eixos
+info  ASM-010  vão livre do chão: 0mm
+
+rover-jr: 180 × 88 × 64 mm
+  estruturais 4 · impressas 13 (cavilhas 5) · STLs únicos 7 · componentes 13 · pinos livres 0
+  resolução 2.2 peças/100mm · maior peça 136mm
+  dica: baixa resolução (2 peças/100mm; kit técnico fica em 15–40): aumente a escala ou quebre blocos grandes em vigas
+  dica: reuso baixo (1.9 cópias por STL): padronize comprimentos (ex.: 4, 8, 12) e use simetria
